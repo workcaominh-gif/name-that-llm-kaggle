@@ -1,0 +1,14 @@
+what,kind,score,source
+chance (18 classes),reference,0.056,docs/EDA_insights.md
+word TF-IDF,own CV (5-fold grouped by prompt),0.293,docs/EDA_insights.md
+char 1-5gram SVC,own CV (5-fold grouped by prompt),0.308,docs/EDA_insights.md
+char SVC + style-marker LightGBM,own CV (5-fold grouped by prompt),0.369,docs/EDA_insights.md
++ 20 HF probe classifiers (LR),own CV (5-fold grouped by prompt),0.386,docs/PROBES_insights.md
+SmolLM2-135M per-label LoRA NLL + LR (1 epoch 5.7k/label),own CV (5-fold grouped by prompt),0.458,results/A_scores.txt
+LightGBM slm+style+probes,own CV (5-fold grouped by prompt),0.493,docs/TREE_RESULTS.md
+overfit variant epoch 3 (1.5k/label x 8 ep),own CV (5-fold grouped by prompt),0.373,docs/TREE_RESULTS.md (slm/README Benchmark B)
+overfit variant epoch 8,own CV (5-fold grouped by prompt),0.318,docs/TREE_RESULTS.md (slm/README Benchmark B)
+public-stack fork 'base' (sub 59100323),public leaderboard,0.721,docs/V2_LOG.md; docs/REBASE_DECISION.md
+v4 (slim stack + exact-LM + Kimi stage),public leaderboard,0.671,docs/REBASE_DECISION.md
+v2 / v7 / base-v8 (reruns of the same stack),public leaderboard,not shown,docs/V7_CHECK.md; docs/V2_LOG.md
+goal,target,0.79,docs/PLAN_next_model.md

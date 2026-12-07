@@ -1,0 +1,43 @@
+import pandas as pd, hashlib, re, glob, os, sys, pickle
+P=__import__("os").environ.get("NTL_DIR","./work")+"/"
+def norm(t): return re.sub(r'\s+',' ',str(t)).strip().lower()
+def h(t): return hashlib.md5(norm(t).encode()).digest()[:8]
+SRC={}  # source -> DataFrame(text,model)
+def add(name,df,tc='text',mc='model'):
+    d=pd.DataFrame({'text':df[tc].astype(str),'model':df[mc].astype(str)}); d['source']=name; SRC[name]=d
+r=lambda p:pd.read_parquet(P+'pool/'+p); c=lambda p:pd.read_csv(P+'pool/'+p)
+tr=pd.read_csv(P+'data/train.csv'); print(tr.columns.tolist()); 
+add('train',tr)
+add('crt_open_pool',r('crtproduction__name-that-llm-open-pool/ntl_open_pool.parquet'))
+add('morginalium_full',r('morginalium__name-that-llm-clean-pool-v1/ntl_pool_full_v1.parquet'))
+add('dhruv_pool_v5',r('dhruvtibarewal__nlm-matched-clean/nlm_pool_v5.parquet'))
+add('dhruv_matched_clean',r('dhruvtibarewal__nlm-matched-clean/nlm_matched_clean.parquet'))
+add('nuri_merged_external',r('nuridudak__ntl-130k-clean-passages/ntl_merged_external.parquet'))
+add('nuri_encoder122k',r('nuridudak__ntl-130k-clean-passages/ntl_encoder_pool_122k.parquet'))
+add('ankit_curated',r('ankiteshtiwari__ntl-curated-pool-routed/curated_pool.parquet'))
+add('prvsiyan_instyle',r('prvsiyan__ntl-public-in-style-pool-v1/pool_v1.parquet'))
+add('prvsiyan_extended',c('prvsiyan__prvsiyans-extended-name-that-llm-dataset/passages.csv'))
+add('seyit_extra',c('seyitkaangunes__ntl-extra-api-passages/ntl_extra_passages_claude.csv'))
+a=c('abdullah1afify__ntl-generations/ntl_generations.csv').rename(columns={'label':'model'}); add('abdullah_gen',a)
+add('abdullah_claude_plain',c('abdullah1afify__ntl-generations/ntl_claude_plain.csv').rename(columns={'label':'model'}) if 'label' in pd.read_csv(P+'pool/abdullah1afify__ntl-generations/ntl_claude_plain.csv',nrows=1) else c('abdullah1afify__ntl-generations/ntl_claude_plain.csv'))
+add('abdullah_fal',c('abdullah1afify__ntl-generations/ntl_fal_paid.csv').rename(columns={'label':'model'}) if 'label' in pd.read_csv(P+'pool/abdullah1afify__ntl-generations/ntl_fal_paid.csv',nrows=1) else c('abdullah1afify__ntl-generations/ntl_fal_paid.csv'))
+add('dophuchung',c('dophuchung__ntl-proxy-generations/ntl_proxy_generations.csv').rename(columns={'label':'model'}))
+add('lucas_free_proxy',c('lucasboesen__ntl-free-proxy-generations/gen_passages.csv'))
+add('zbig_gpt',c('zbigniewkirchner__ntl-extra-gpt-passages/ntl_gpt_passages.csv'))
+add('darragh',pd.concat([pd.read_csv(f) for f in glob.glob(P+'pool/darragh1walsh__ntl-kaggle-ai-gen-run-1/*.csv')]))
+add('hailey',c('haileycheng__name-that-llm-same-prompt-passages/passages.csv').rename(columns={'label':'model'}))
+add('markbarney',c('markbarney__ntl-matched-passages-four-models/passages.csv'))
+add('michael',c('michaelsemenoff__ntl-own-extra-v1/ntl_own_extra_v1.csv'))
+add('willrice',c('willrice__name-that-llm-openrouter-harvest/passages.csv').rename(columns={'label':'model'}))
+add('zakir',c('zakirkhanaleemi__name-that-llm-benchmarks-proxy-generations/ntl_proxy_generations.csv'))
+add('zeming',c('zeminglii__ntl-own-exact-route-generations/passages.csv'))
+add('mathlete12',r('mathleteutd__ntl-12-model-proxy-passages/ntl12_proxy_passages.parquet'))
+add('dhananjay_gaps',r('dhananjayk2609__ntl-panel-gap-passages-kaggle-benchmarks/ntl_kbench_gaps.parquet'))
+add('elliot_orpaid_join',r('elliotthankinson__ntl-exact-gens-v3/or_paid_join.parquet'))
+add('elliot_exact_pass',r('elliotthankinson__ntl-exact-gens-v3/exact_pass_v3.parquet'))
+add('prvsiyan_own',pd.read_parquet(P+'pool/prvsiyan__ntl-own-prompt-generations-v1/generated_v1.parquet').rename(columns={'label':'model'}))
+w=r('olegzholobov__name-that-llm-response-corpus/external_all_wide.parquet')
+labs=[x for x in w.columns if x not in('id','prompt')]
+lg=w.melt(id_vars=['id'],value_vars=labs,var_name='model',value_name='text').dropna(subset=['text']); add('oleg_all',lg)
+for k,v in SRC.items(): v['h']=v.text.map(h); v['nw']=v.text.str.split().str.len(); v['text']=v.text.astype(str); print(k,len(v),flush=True)
+pickle.dump(SRC,open('/tmp/src_all.pkl','wb'),protocol=4)

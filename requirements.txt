@@ -1,0 +1,13 @@
+# Versions of the local environment used to run the smoke test, demo render and CPU experiments.
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+lightgbm==4.7.0
+joblib==1.6.0
+pyarrow==26.0.1
+# Only for slm/train.py, probes/run_probes.py, kaggle/exact_lm_scorer.py (GPU or Apple MPS):
+torch==2.15.0
+transformers==5.24.1
+# peft: installed at run time inside the Kaggle notebook by slm/train.py; version not recorded (not measured)

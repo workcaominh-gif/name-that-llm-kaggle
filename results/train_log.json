@@ -1,0 +1,110 @@
+{
+ "claude-fable-5": {
+  "train_n": 5700,
+  "sec": 168,
+  "val_nll_tok": 3.252212494655503,
+  "val_base_nll_tok": 3.681523327610391
+ },
+ "claude-opus-4-6": {
+  "train_n": 5700,
+  "sec": 166,
+  "val_nll_tok": 2.9169626198527117,
+  "val_base_nll_tok": 3.330181227008825
+ },
+ "claude-opus-4-8": {
+  "train_n": 5700,
+  "sec": 170,
+  "val_nll_tok": 3.1267318772476127,
+  "val_base_nll_tok": 3.5720806688115383
+ },
+ "claude-opus-5": {
+  "train_n": 5700,
+  "sec": 172,
+  "val_nll_tok": 3.4699988820540275,
+  "val_base_nll_tok": 3.907590387560377
+ },
+ "claude-sonnet-5": {
+  "train_n": 5700,
+  "sec": 175,
+  "val_nll_tok": 3.288120543230392,
+  "val_base_nll_tok": 3.7263119655301993
+ },
+ "gemini-3.1-pro-preview": {
+  "train_n": 5700,
+  "sec": 166,
+  "val_nll_tok": 3.1833946416294485,
+  "val_base_nll_tok": 3.647727010565675
+ },
+ "gemini-3.6-flash": {
+  "train_n": 5700,
+  "sec": 167,
+  "val_nll_tok": 3.3246040737208884,
+  "val_base_nll_tok": 3.823607506038734
+ },
+ "gemini-3.7-flash": {
+  "train_n": 3319,
+  "sec": 110,
+  "val_nll_tok": 3.3623544543730697,
+  "val_base_nll_tok": 3.8128686347438134
+ },
+ "gemini-3.8-flash": {
+  "train_n": 5700,
+  "sec": 170,
+  "val_nll_tok": 3.5317483384219033,
+  "val_base_nll_tok": 4.0033196051370314
+ },
+ "glm-5.3": {
+  "train_n": 5700,
+  "sec": 173,
+  "val_nll_tok": 3.3968764596428924,
+  "val_base_nll_tok": 3.8020079301200367
+ },
+ "glm-5.3-flash": {
+  "train_n": 5700,
+  "sec": 176,
+  "val_nll_tok": 3.3205040782032764,
+  "val_base_nll_tok": 3.7099814906555144
+ },
+ "gpt-5.5": {
+  "train_n": 5700,
+  "sec": 174,
+  "val_nll_tok": 3.332087522804892,
+  "val_base_nll_tok": 3.7679554825594024
+ },
+ "gpt-5.6-luna": {
+  "train_n": 5700,
+  "sec": 175,
+  "val_nll_tok": 3.252972184182208,
+  "val_base_nll_tok": 3.677800417195023
+ },
+ "gpt-5.6-sol": {
+  "train_n": 5700,
+  "sec": 175,
+  "val_nll_tok": 3.465278222991243,
+  "val_base_nll_tok": 3.906172169247814
+ },
+ "gpt-5.6-terra": {
+  "train_n": 5700,
+  "sec": 173,
+  "val_nll_tok": 3.3452397071975155,
+  "val_base_nll_tok": 3.7861816433777413
+ },
+ "gpt-6-astra": {
+  "train_n": 5700,
+  "sec": 173,
+  "val_nll_tok": 3.373285145583478,
+  "val_base_nll_tok": 3.8286725001578983
+ },
+ "kimi-k3": {
+  "train_n": 5700,
+  "sec": 170,
+  "val_nll_tok": 3.4443291367621542,
+  "val_base_nll_tok": 3.866663589094004
+ },
+ "qwen3.8-max": {
+  "train_n": 4303,
+  "sec": 137,
+  "val_nll_tok": 3.4994504417107,
+  "val_base_nll_tok": 3.9897848633748567
+ }
+}

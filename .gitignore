@@ -1,0 +1,15 @@
+release/
+work/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.mlpackage
+*.npz
+*.parquet
+train.csv
+test.csv
+*.zip
+__pycache__/
+.venv/
+.DS_Store
