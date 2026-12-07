@@ -4,7 +4,11 @@ This repository is our attempt at the Kaggle competition "Name That LLM" (https:
 
 ## Demo
 
-![demo](media/demo.gif)
+<!-- inline-videos -->
+**Demo** ([full-quality file](media/demo.mp4))
+
+https://github.com/user-attachments/assets/5b37904d-cac8-414d-9c99-df41bfd54b18
+
 
 Video (28 s): [media/demo.mp4](media/demo.mp4). It is rendered by `scripts/make_demo.py` from the numbers in `results/cv_vs_lb.csv`, `results/A_scores.txt` and `docs/TREE_RESULTS.md`. It shows the pipeline, our own CV scores, per-label recall, and the leaderboard numbers.
 
